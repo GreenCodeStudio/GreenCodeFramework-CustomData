@@ -72,10 +72,10 @@ class CustomDataSchemaApi extends \Core\ApiController
     /**
      * @ApiEndpoint(
      *   'type' => 'get',
-     *   'url' => 'CustomDataSchema/{id}',
+     *   'url' => 'CustomData/{id}/Schema',
      *   'tags' =>
      *   array (
-     *     0 => 'CustomData-CustomDataSchema',
+     *      0 => 'CustomData',
      *   ),
      *   'description' => 'Get one CustomDataSchema',
      *   'parameters' =>
@@ -143,10 +143,10 @@ class CustomDataSchemaApi extends \Core\ApiController
     /**
      * @ApiEndpoint(
      *   'type' => 'post',
-     *   'url' => 'CustomDataSchema',
+     *   'url' => 'CustomData',
      *   'tags' =>
      *   array (
-     *     0 => 'CustomData-CustomDataSchema',
+     *      0 => 'CustomData',
      *   ),
      *   'description' => 'Insert one CustomDataSchema',
      *   'requestBody' =>
@@ -247,7 +247,7 @@ class CustomDataSchemaApi extends \Core\ApiController
     /**
      * @ApiEndpoint(
      *   'type' => 'put',
-     *   'url' => 'CustomDataSchema/{id}',
+     *   'url' => 'CustomData/{id}/Schema',
      *   'tags' =>
      *   array (
      *     0 => 'CustomData-CustomDataSchema',
