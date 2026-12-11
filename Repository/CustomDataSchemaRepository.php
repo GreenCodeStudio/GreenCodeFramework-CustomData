@@ -83,4 +83,29 @@ WHERE cdi.id = ?
         DB::commit();
         return $id;
     }
+
+    public function updateTable(int $id, $item, array $fields)
+    {
+        DB::beginTransaction();
+        DB::update('custom_data_table', $item, $id);
+        foreach ($fields as $field) {
+            $field['custom_data_table_id'] = $id;
+            if (empty($field['id'])) {
+                DB::insert('custom_data_field', $field);
+            } else {
+                DB::update('custom_data_field', $field, $field['id']);
+            }
+        }
+        DB::commit();
+        return $id;
+    }
+
+    public function getById(int $id)
+    {
+        $item = DB::get("SELECT * FROM custom_data_table WHERE id = ?", [$id])[0] ?? null;
+        if (empty($item))
+            return null;
+        $item->fields = DB::get("SELECT * FROM custom_data_field WHERE custom_data_table_id = ?", [$id]);
+        return $item;
+    }
 }

@@ -20,7 +20,17 @@ class CustomDataSchema extends \Core\BussinesLogic
     public function update(int $id, $data)
     {
         $filtered = $this->filterData($data);
-        $this->defaultDB->update($id, $filtered);
+
+        $fields = FunQuery::create($data->fields)->map(function ($field) {
+            return [
+                'id' => $field->id,
+                'name' => $field->name,
+                'type' => $field->type,
+                'created' => new \DateTime(),
+                'updated' => new \DateTime(),
+            ];
+        })->toArray();
+        $this->defaultDB->updateTable($id, $filtered, $fields);
         \Core\WebSocket\Sender::sendToUsers(["CustomData", "CustomDataSchema", "Update", $id]);
     }
 
@@ -29,12 +39,12 @@ class CustomDataSchema extends \Core\BussinesLogic
         $item['name'] = $data->name;
         $item['created'] = new \DateTime();
         $item['updated'] = new \DateTime();
-        $fields=FunQuery::create($data->fields)->map(function($field){
+        $fields = FunQuery::create($data->fields)->map(function ($field) {
             return [
-                'name'=>$field->name,
-                'type'=>$field->type,
-                'created'=>new \DateTime(),
-                'updated'=>new \DateTime(),
+                'name' => $field->name,
+                'type' => $field->type,
+                'created' => new \DateTime(),
+                'updated' => new \DateTime(),
             ];
         })->toArray();
         $id = $this->defaultDB->insertTable($item, $fields);
@@ -55,6 +65,11 @@ class CustomDataSchema extends \Core\BussinesLogic
     public function getSchemaByItemId(int $id)
     {
         return (new CustomDataSchemaRepository())->getSchemaByItemId($id);
+    }
+
+    private function filterData($data)
+    {
+        return ['name' => $data->name];
     }
 
 

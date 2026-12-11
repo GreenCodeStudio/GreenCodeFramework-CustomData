@@ -51,6 +51,7 @@ export class index {
 export class edit {
     constructor(page, data) {
         let form = new FormManager(page.querySelector('form'));
+        form.load(data.CustomDataSchema);
         let fields = new ListRenderer(page.querySelector('.fields'), (item, node) => {
             if (node) {
                 item.name = node.querySelector('.name').value;
@@ -58,6 +59,9 @@ export class edit {
             }
             return CustomDataSchemaField(item).firstChild;
         });
+        console.log('fields', fields)
+        fields.list = data.CustomDataSchema.fields
+        fields.render();
         page.querySelector('.addField').onclick = e => {
             e.preventDefault();
             fields.add({name: '', type: 'text'});

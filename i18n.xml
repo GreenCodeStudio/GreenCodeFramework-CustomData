@@ -2,15 +2,20 @@
 <root>
     <node name="CustomDataSchema">
         <node name="CustomDataSchema">
-            <value lang="en">CustomDataSchema</value>
+            <value lang="pl">Schemat tabeli niestandardowej</value>
+            <value lang="en">Custom Data Schema</value>
+        </node>
+        <node name="fields">
+            <value lang="pl">Pola (kolumny)</value>
+            <value lang="en">Fields (columns)</value>
         </node>
         <node name="name">
-            <value lang="en">name</value>
-            <value lang="pl">nazwa</value>
+            <value lang="en">Object (table) name</value>
+            <value lang="pl">Nazwa obiektu (tabeli)</value>
         </node>
         <node name="addField">
-            <value lang="en">Add field</value>
-            <value lang="pl">Dodaj pole</value>
+            <value lang="en">Add field (column)</value>
+            <value lang="pl">Dodaj pole (kolumnę)</value>
         </node>
     </node>
     <node name="CustomDataSchemaList">

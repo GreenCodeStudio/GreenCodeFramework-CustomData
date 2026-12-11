@@ -16,6 +16,11 @@
                 <span>{{t("CustomData.CustomDataSchema.name")}}</span>
                 <input type="text" name="name"/>
             </label>
+        </section>
+        <section class=("card action-":type) data-width="6">
+            <header>
+                <h1>{{t("CustomData.CustomDataSchema.fields")}}</h1>
+            </header>
             <div class="fields"> </div>
             <button class="addField" >{{t("CustomData.CustomDataSchema.addField")}}</button>
         </section>
