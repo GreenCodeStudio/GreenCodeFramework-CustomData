@@ -2,17 +2,19 @@
 
 namespace CustomData\Api;
 
+use ApiEndpoint;
+
 class CustomDataSchemaApi extends \Core\ApiController
 {
     /**
      * @ApiEndpoint(
      *   'type' => 'get',
-     *   'url' => 'CustomDataSchema',
+     *   'url' => 'CustomData',
      *   'tags' =>
      *   array (
-     *     0 => 'CustomData-CustomDataSchema',
+     *     0 => 'CustomData',
      *   ),
-     *   'description' => 'Get list of CustomDataSchema',
+     *   'description' => 'This endpoint lists custom schemas. Custom schema allows to keep data in database by user-defined schema',
      *   'responses' =>
      *   array (
      *     200 =>
@@ -31,29 +33,26 @@ class CustomDataSchemaApi extends \Core\ApiController
      *               array (
      *                 'id' =>
      *                 array (
-     *                   'type' => 'int',
-     *                   'format' => NULL,
+     *                   'type' => 'integer',
      *                 ),
      *                 'name' =>
      *                 array (
-     *                   'type' => 'text',
-     *                   'format' => NULL,
+     *                   'type' => 'string',
      *                 ),
-     *                 'is_archived' =>
-     *                 array (
-     *                   'type' => 'boolean',
-     *                   'format' => NULL,
-     *                 ),
-     *                 'created' =>
-     *                 array (
-     *                   'type' => 'datetime',
-     *                   'format' => 'date-time',
-     *                 ),
-     *                 'updated' =>
-     *                 array (
-     *                   'type' => 'datetime',
-     *                   'format' => 'date-time',
-     *                 ),
+     * 'is_archived' =>
+     *                  array (
+     *                    'type' => 'boolean',
+     *                  ),
+     *                  'created' =>
+     *                  array (
+     *                    'type' => 'string',
+     *                    'format' => 'date-time',
+     *                  ),
+     *                  'updated' =>
+     *                  array (
+     *                    'type' => 'string',
+     *                    'format' => 'date-time',
+     *                  ),
      *               ),
      *             ),
      *           ),
