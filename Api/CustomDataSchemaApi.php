@@ -6,133 +6,129 @@ use ApiEndpoint;
 
 class CustomDataSchemaApi extends \Core\ApiController
 {
-    /**
-     * @ApiEndpoint(
-     *   'type' => 'get',
-     *   'url' => 'CustomData',
-     *   'tags' =>
-     *   array (
-     *     0 => 'CustomData',
-     *   ),
-     *   'description' => 'This endpoint lists custom schemas. Custom schema allows to keep data in database by user-defined schema',
-     *   'responses' =>
-     *   array (
-     *     200 =>
-     *     array (
-     *       'content' =>
-     *       array (
-     *         'application/json' =>
-     *         array (
-     *           'schema' =>
-     *           array (
-     *             'type' => 'array',
-     *             'items' =>
-     *             array (
-     *               'type' => 'object',
-     *               'properties' =>
-     *               array (
-     *                 'id' =>
-     *                 array (
-     *                   'type' => 'integer',
-     *                 ),
-     *                 'name' =>
-     *                 array (
-     *                   'type' => 'string',
-     *                 ),
-     * 'is_archived' =>
-     *                  array (
-     *                    'type' => 'boolean',
-     *                  ),
-     *                  'created' =>
-     *                  array (
-     *                    'type' => 'string',
-     *                    'format' => 'date-time',
-     *                  ),
-     *                  'updated' =>
-     *                  array (
-     *                    'type' => 'string',
-     *                    'format' => 'date-time',
-     *                  ),
-     *               ),
-     *             ),
-     *           ),
-     *         ),
-     *       ),
-     *     ),
-     *   ),
-     * )
-     **/
+    #[ApiEndpoint(type: 'get',
+        url: 'CustomData',
+        tags: [
+            0 => 'CustomData',
+        ],
+        description: 'This endpoint lists custom schemas. Custom schema allows to keep data in database by user-defined schema. For LLM: if user want\'s to find something you can\'t see in list of endpoints, try checking this endpoint.',
+        responses: [
+            200 =>
+                [
+                    'content' =>
+                        [
+                            'application/json' =>
+                                [
+                                    'schema' =>
+                                        [
+                                            'type' => 'array',
+                                            'items' =>
+                                                [
+                                                    'type' => 'object',
+                                                    'properties' =>
+                                                        [
+                                                            'id' =>
+                                                                [
+                                                                    'type' => 'integer',
+                                                                ],
+                                                            'name' =>
+                                                                [
+                                                                    'type' => 'string',
+                                                                ],
+                                                            'is_archived' =>
+                                                                [
+                                                                    'type' => 'boolean',
+                                                                ],
+                                                            'created' =>
+                                                                [
+                                                                    'type' => 'string',
+                                                                    'format' => 'date-time',
+                                                                ],
+                                                            'updated' =>
+                                                                [
+                                                                    'type' => 'string',
+                                                                    'format' => 'date-time',
+                                                                ],
+                                                        ],
+                                                ],
+                                        ],
+                                ],
+                        ],
+                ],
+        ],
+    )]
     public function getList()
     {
         $this->will('CustomDataSchema', 'show');
         $CustomDataSchema = new \CustomData\CustomDataSchema();
-        return $CustomDataSchema->getAll();
+        $ret = $CustomDataSchema->getAll();
+        foreach ($ret as $x) {
+            $x->_links = ['schema' => ['href' => "/CustomData/{$x->id}/Schema"]];
+        }
+        return $ret;
     }
 
-    /**
-     * @ApiEndpoint(
-     *   'type' => 'get',
-     *   'url' => 'CustomData/{id}/Schema',
-     *   'tags' =>
-     *   array (
-     *      0 => 'CustomData',
-     *   ),
-     *   'description' => 'Get one CustomDataSchema',
-     *   'parameters' =>
-     *   array (
-     *     0 =>
-     *     array (
-     *       'name' => 'id',
-     *       'in' => 'path',
-     *       'required' => true,
-     *     ),
-     *   ),
-     *   'responses' =>
-     *   array (
-     *     200 =>
-     *     array (
-     *       'content' =>
-     *       array (
-     *         'application/json' =>
-     *         array (
-     *           'schema' =>
-     *           array (
-     *             'type' => 'object',
-     *             'properties' =>
-     *             array (
-     *               'id' =>
-     *               array (
-     *                 'type' => 'integer',
-     *                 'format' => NULL,
-     *               ),
-     *               'name' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => NULL,
-     *               ),
-     *               'is_archived' =>
-     *               array (
-     *                 'type' => 'boolean',
-     *                 'format' => NULL,
-     *               ),
-     *               'created' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => 'date-time',
-     *               ),
-     *               'updated' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => 'date-time',
-     *               ),
-     *             ),
-     *           ),
-     *         ),
-     *       ),
-     *     ),
-     *   ),
-     * )
-     **/
+
+      #[ApiEndpoint(
+        type: 'get',
+          url: 'CustomData/{id}/Schema',
+          tags: [
+             0 => 'CustomData',
+          ],
+          description: 'Get one schema of CustomData with fields.',
+          responses: [
+            200 =>
+            [
+              'content' =>
+              [
+                'application/json' =>
+                [
+                  'schema' =>
+                  [
+                    'type' => 'object',
+                    'properties' =>
+                    [
+                      'id' =>
+                      [
+                        'type' => 'integer',
+                        'format' => NULL,
+                      ],
+                      'name' =>
+                      [
+                        'type' => 'string',
+                        'format' => NULL,
+                      ],
+                      'is_archived' =>
+                      [
+                        'type' => 'boolean',
+                        'format' => NULL,
+                      ],
+                      'created' =>
+                      [
+                        'type' => 'string',
+                        'format' => 'date-time',
+                      ],
+                      'updated' =>
+                      [
+                        'type' => 'string',
+                        'format' => 'date-time',
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
+          ],
+          parameters: [
+            0 =>
+            [
+              'name' => 'id',
+              'in' => 'path',
+              'required' => true,
+            ],
+          ],
+      )]
+
     public function getOneById(int $id)
     {
         $this->will('CustomDataSchema', 'show');
@@ -140,102 +136,96 @@ class CustomDataSchemaApi extends \Core\ApiController
         return $CustomDataSchema->getById($id);
     }
 
-    /**
-     * @ApiEndpoint(
-     *   'type' => 'post',
-     *   'url' => 'CustomData',
-     *   'tags' =>
-     *   array (
-     *      0 => 'CustomData',
-     *   ),
-     *   'description' => 'Insert one CustomDataSchema',
-     *   'requestBody' =>
-     *   array (
-     *     'content' =>
-     *     array (
-     *       'application/json' =>
-     *       array (
-     *         'schema' =>
-     *         array (
-     *           'type' => 'object',
-     *           'properties' =>
-     *           array (
-     *             'id' =>
-     *             array (
-     *               'type' => 'integer',
-     *               'format' => NULL,
-     *             ),
-     *             'name' =>
-     *             array (
-     *               'type' => 'string',
-     *               'format' => NULL,
-     *             ),
-     *             'is_archived' =>
-     *             array (
-     *               'type' => 'boolean',
-     *               'format' => NULL,
-     *             ),
-     *             'created' =>
-     *             array (
-     *               'type' => 'string',
-     *               'format' => 'date-time',
-     *             ),
-     *             'updated' =>
-     *             array (
-     *               'type' => 'string',
-     *               'format' => 'date-time',
-     *             ),
-     *           ),
-     *         ),
-     *       ),
-     *     ),
-     *   ),
-     *   'responses' =>
-     *   array (
-     *     200 =>
-     *     array (
-     *       'content' =>
-     *       array (
-     *         'application/json' =>
-     *         array (
-     *           'schema' =>
-     *           array (
-     *             'type' => 'object',
-     *             'properties' =>
-     *             array (
-     *               'id' =>
-     *               array (
-     *               'type' => 'integer',
-     *                 'format' => NULL,
-     *               ),
-     *               'name' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => NULL,
-     *               ),
-     *               'is_archived' =>
-     *               array (
-     *                 'type' => 'boolean',
-     *                 'format' => NULL,
-     *               ),
-     *               'created' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => 'date-time',
-     *               ),
-     *               'updated' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => 'date-time',
-     *               ),
-     *             ),
-     *           ),
-     *         ),
-     *       ),
-     *     ),
-     *   ),
-     * )
-     **/
+
+      #[ApiEndpoint(
+        type: 'post',
+          url: 'CustomData',
+          tags: [
+            0 => 'CustomData',
+          ],
+          description: 'Create new custom schema table. Fields are columns.',
+          responses: [
+            200 =>
+            [
+              'content' =>
+              [
+                'application/json' =>
+                [
+                  'schema' =>
+                  [
+                    'type' => 'object',
+                    'properties' =>
+                    [
+                      'id' =>
+                      [
+                      'type' => 'integer',
+                        'format' => NULL,
+                      ],
+                      'name' =>
+                      [
+                        'type' => 'string',
+                        'format' => NULL,
+                      ],
+                      'is_archived' =>
+                      [
+                        'type' => 'boolean',
+                        'format' => NULL,
+                      ],
+                      'created' =>
+                      [
+                        'type' => 'string',
+                        'format' => 'date-time',
+                      ],
+                      'updated' =>
+                      [
+                        'type' => 'string',
+                        'format' => 'date-time',
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
+          ],
+          requestBody: [
+            'content' =>
+            [
+              'application/json' =>
+              [
+                'schema' =>
+                [
+                  'type' => 'object',
+                  'properties' =>
+                  [
+                    'name' =>
+                    [
+                      'type' => 'string',
+                      'format' => NULL,
+                    ],
+                    'fields' =>
+                    [
+                      'type' => 'array',
+                      'items'=>[
+                          'type' => 'object',
+                          'properties' =>[
+                              'name' =>
+                              [
+                                  'type' => 'string',
+                              ],
+                              'type' =>
+                              [
+                                  'type' => 'string',
+                                  'enum' => ['text'],
+                              ],
+                          ]
+                      ]
+                    ],
+                  ],
+                ],
+              ],
+            ],
+          ],
+      )]
     public function insert($data)
     {
         $this->will('CustomDataSchema', 'add');
@@ -244,111 +234,103 @@ class CustomDataSchemaApi extends \Core\ApiController
         return $CustomDataSchema->getById($id);
     }
 
-    /**
-     * @ApiEndpoint(
-     *   'type' => 'put',
-     *   'url' => 'CustomData/{id}/Schema',
-     *   'tags' =>
-     *   array (
-     *     0 => 'CustomData-CustomDataSchema',
-     *   ),
-     *   'description' => 'Insert one CustomDataSchema',
-     *   'parameters' =>
-     *   array (
-     *     0 =>
-     *     array (
-     *       'name' => 'id',
-     *       'in' => 'path',
-     *       'required' => true,
-     *     ),
-     *   ),
-     *   'requestBody' =>
-     *   array (
-     *     'content' =>
-     *     array (
-     *       'application/json' =>
-     *       array (
-     *         'schema' =>
-     *         array (
-     *           'type' => 'object',
-     *           'properties' =>
-     *           array (
-     *             'id' =>
-     *             array (
-     *               'type' => 'integer',
-     *               'format' => NULL,
-     *             ),
-     *             'name' =>
-     *             array (
-     *               'type' => 'string',
-     *               'format' => NULL,
-     *             ),
-     *             'is_archived' =>
-     *             array (
-     *               'type' => 'boolean',
-     *               'format' => NULL,
-     *             ),
-     *             'created' =>
-     *             array (
-     *               'type' => 'string',
-     *               'format' => 'date-time',
-     *             ),
-     *             'updated' =>
-     *             array (
-     *               'type' => 'string',
-     *               'format' => 'date-time',
-     *             ),
-     *           ),
-     *         ),
-     *       ),
-     *     ),
-     *   ),
-     *   'responses' =>
-     *   array (
-     *     200 =>
-     *     array (
-     *       'content' =>
-     *       array (
-     *         'application/json' =>
-     *         array (
-     *           'schema' =>
-     *           array (
-     *             'type' => 'object',
-     *             'properties' =>
-     *             array (
-     *               'id' =>
-     *               array (
-     *                'type' => 'integer',
-     *                 'format' => NULL,
-     *               ),
-     *               'name' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => NULL,
-     *               ),
-     *               'is_archived' =>
-     *               array (
-     *                 'type' => 'boolean',
-     *                 'format' => NULL,
-     *               ),
-     *               'created' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => 'date-time',
-     *               ),
-     *               'updated' =>
-     *               array (
-     *                 'type' => 'string',
-     *                 'format' => 'date-time',
-     *               ),
-     *             ),
-     *           ),
-     *         ),
-     *       ),
-     *     ),
-     *   ),
-     * )
-     **/
+    #[ApiEndpoint(
+        type: 'put',
+        url: 'CustomData/{id}/schema',
+        tags: [
+            0 => 'CustomData',
+        ],
+        description: 'Update custom schema table. Fields are columns.',
+        responses: [
+            200 =>
+                [
+                    'content' =>
+                        [
+                            'application/json' =>
+                                [
+                                    'schema' =>
+                                        [
+                                            'type' => 'object',
+                                            'properties' =>
+                                                [
+                                                    'id' =>
+                                                        [
+                                                            'type' => 'integer',
+                                                            'format' => NULL,
+                                                        ],
+                                                    'name' =>
+                                                        [
+                                                            'type' => 'string',
+                                                            'format' => NULL,
+                                                        ],
+                                                    'is_archived' =>
+                                                        [
+                                                            'type' => 'boolean',
+                                                            'format' => NULL,
+                                                        ],
+                                                    'created' =>
+                                                        [
+                                                            'type' => 'string',
+                                                            'format' => 'date-time',
+                                                        ],
+                                                    'updated' =>
+                                                        [
+                                                            'type' => 'string',
+                                                            'format' => 'date-time',
+                                                        ],
+                                                ],
+                                        ],
+                                ],
+                        ],
+                ],
+        ],
+        parameters: [
+          0 =>
+          [
+            'name' => 'id',
+            'in' => 'path',
+            'required' => true,
+          ],
+        ],
+        requestBody: [
+            'content' =>
+                [
+                    'application/json' =>
+                        [
+                            'schema' =>
+                                [
+                                    'type' => 'object',
+                                    'properties' =>
+                                        [
+                                            'name' =>
+                                                [
+                                                    'type' => 'string',
+                                                    'format' => NULL,
+                                                ],
+                                            'fields' =>
+                                                [
+                                                    'type' => 'array',
+                                                    'items'=>[
+                                                        'type' => 'object',
+                                                        'properties' =>[
+                                                            'name' =>
+                                                                [
+                                                                    'type' => 'string',
+                                                                ],
+                                                            'type' =>
+                                                                [
+                                                                    'type' => 'string',
+                                                                    'enum' => ['text'],
+                                                                ],
+                                                        ]
+                                                    ]
+                                                ],
+                                        ],
+                                ],
+                        ],
+                ],
+        ],
+    )]
     public function update($data, int $id)
     {
         $this->will('CustomDataSchema', 'edit');
