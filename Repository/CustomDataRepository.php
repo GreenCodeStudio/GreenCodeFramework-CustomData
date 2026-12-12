@@ -52,12 +52,35 @@ class CustomDataRepository extends \Core\Repository
         }
     }
 
-    public function getAll()
+    public function getAll(int $schemaId, string $namesMode)
     {
-        if ($this->archiveMode == static::ArchiveMode_OnlyExisting)
-            return DB::get("SELECT * FROM custom_data_item WHERE is_archived = 0");
-        else
-            return DB::get("SELECT * FROM custom_data_item");
+        $selects = ['cdi.id'];
+        $schema = new CustomDataSchemaRepository()->getFullSchemaById($schemaId);
+        $fieldNamesById = [];
+        foreach ($schema->fields as $field) {
+            $fieldNamesById[$field->id] = $namesMode === 'name' ? $field->name : $field->id;
+            $selects[] = "MAX(CASE WHEN custom_data_field_id = $field->id THEN cdv.value END) as v_$field->id";
+        }
+        $rows = DB::get("
+        SELECT ".implode(', ', $selects)." 
+        FROM custom_data_item cdi 
+        LEFT JOIN custom_data_value cdv ON cdv.custom_data_item_id=cdi.id 
+        WHERE custom_data_table_id = ? 
+        GROUP BY cdi.id 
+        ", [$schemaId]);
+        $ret = [];
+        foreach ($rows as $row) {
+            $newRow = [];
+            foreach ((array)$row as $key => $value) {
+                if ($key == 'id') {
+                    $newRow[$key] = $value;
+                } else {
+                    $newRow[$fieldNamesById[substr($key, 2)]] = $value;
+                }
+            }
+            $ret[] = $newRow;
+        }
+        return $ret;
     }
 
     public function getById(int $id)

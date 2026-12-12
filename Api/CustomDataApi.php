@@ -2,14 +2,38 @@
 
 namespace CustomData\Api;
 
+use ApiEndpoint;
+
 class CustomDataApi extends \Core\ApiController
 {
-
-    public function getList()
+    #[ApiEndpoint(type: 'get',
+        url: '/CustomData/{schemaId}',
+        tags: [
+            0 => 'CustomData',
+        ],
+        description: 'Returns all data in one custom table.',
+        parameters: [
+            0 => [
+                'name' => 'schemaId',
+                'type' => 'int',
+                'required' => true,
+                'description' => 'The ID of the custom schema to retrieve data from.',
+            ],
+            1 => [
+                'name' => 'namesMode',
+                'in' => 'query',
+                'required' => false,
+                'enum' => ['id', 'name'],
+                'description' => 'Returning data use id\'s of fields or names. Be carefull, becouse names can be chanegd by user.'
+            ],
+        ]
+    )]
+    public function getList(int $schemaId, ?string $namesMode = null)
     {
+        $namesMode = $namesMode ?? 'id';
         $this->will('CustomData', 'show');
         $CustomData = new \CustomData\CustomData();
-        return $CustomData->getAll();
+        return $CustomData->getAll($schemaId, $namesMode);
     }
 
     public function getOneById(int $id)

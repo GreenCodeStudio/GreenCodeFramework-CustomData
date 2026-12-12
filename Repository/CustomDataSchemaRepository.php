@@ -4,6 +4,7 @@ namespace CustomData\Repository;
 
 use Core\Database\DB;
 use Exception;
+use MKrawczyk\FunQuery\FunQuery;
 
 
 class CustomDataSchemaRepository extends \Core\Repository
@@ -87,6 +88,11 @@ WHERE cdi.id = ?
     public function updateTable(int $id, $item, array $fields)
     {
         DB::beginTransaction();
+        $allOldIds = FunQuery::create($fields)->map(fn($x) => $x->id ?? null)->filter(fn($x) => !empty($x))->toArray();
+        $allOldIdsStr = implode(',', $allOldIds);
+        if (!empty($allOldIds) && !empty(DB::get("SELECT 1 FROM custom_data_table WHERE id in ($allOldIdsStr) AND custom_data_table_id != ?", [$id]))) {
+            throw new Exception();
+        }
         DB::update('custom_data_table', $item, $id);
         foreach ($fields as $field) {
             $field['custom_data_table_id'] = $id;
@@ -100,7 +106,8 @@ WHERE cdi.id = ?
         return $id;
     }
 
-    public function getById(int $id)
+    public
+    function getById(int $id)
     {
         $item = DB::get("SELECT * FROM custom_data_table WHERE id = ?", [$id])[0] ?? null;
         if (empty($item))

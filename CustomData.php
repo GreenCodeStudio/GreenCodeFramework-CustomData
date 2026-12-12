@@ -50,9 +50,9 @@ class CustomData extends \Core\BussinesLogic
         return $id;
     }
 
-    public function getAll()
+    public function getAll(int $schemaId, string $namesMode)
     {
-        return $this->defaultDB->getAll();
+        return $this->defaultDB->getAll($schemaId, $namesMode);
     }
 
     public function getSelects()
