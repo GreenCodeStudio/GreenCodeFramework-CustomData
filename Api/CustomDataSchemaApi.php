@@ -102,12 +102,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *             array (
      *               'id' =>
      *               array (
-     *                 'type' => 'int',
+     *                 'type' => 'integer',
      *                 'format' => NULL,
      *               ),
      *               'name' =>
      *               array (
-     *                 'type' => 'text',
+     *                 'type' => 'string',
      *                 'format' => NULL,
      *               ),
      *               'is_archived' =>
@@ -117,12 +117,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *               ),
      *               'created' =>
      *               array (
-     *                 'type' => 'datetime',
+     *                 'type' => 'string',
      *                 'format' => 'date-time',
      *               ),
      *               'updated' =>
      *               array (
-     *                 'type' => 'datetime',
+     *                 'type' => 'string',
      *                 'format' => 'date-time',
      *               ),
      *             ),
@@ -162,12 +162,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *           array (
      *             'id' =>
      *             array (
-     *               'type' => 'int',
+     *               'type' => 'integer',
      *               'format' => NULL,
      *             ),
      *             'name' =>
      *             array (
-     *               'type' => 'text',
+     *               'type' => 'string',
      *               'format' => NULL,
      *             ),
      *             'is_archived' =>
@@ -177,12 +177,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *             ),
      *             'created' =>
      *             array (
-     *               'type' => 'datetime',
+     *               'type' => 'string',
      *               'format' => 'date-time',
      *             ),
      *             'updated' =>
      *             array (
-     *               'type' => 'datetime',
+     *               'type' => 'string',
      *               'format' => 'date-time',
      *             ),
      *           ),
@@ -205,12 +205,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *             array (
      *               'id' =>
      *               array (
-     *                 'type' => 'int',
+     *               'type' => 'integer',
      *                 'format' => NULL,
      *               ),
      *               'name' =>
      *               array (
-     *                 'type' => 'text',
+     *                 'type' => 'string',
      *                 'format' => NULL,
      *               ),
      *               'is_archived' =>
@@ -220,12 +220,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *               ),
      *               'created' =>
      *               array (
-     *                 'type' => 'datetime',
+     *                 'type' => 'string',
      *                 'format' => 'date-time',
      *               ),
      *               'updated' =>
      *               array (
-     *                 'type' => 'datetime',
+     *                 'type' => 'string',
      *                 'format' => 'date-time',
      *               ),
      *             ),
@@ -275,12 +275,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *           array (
      *             'id' =>
      *             array (
-     *               'type' => 'int',
+     *               'type' => 'integer',
      *               'format' => NULL,
      *             ),
      *             'name' =>
      *             array (
-     *               'type' => 'text',
+     *               'type' => 'string',
      *               'format' => NULL,
      *             ),
      *             'is_archived' =>
@@ -290,12 +290,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *             ),
      *             'created' =>
      *             array (
-     *               'type' => 'datetime',
+     *               'type' => 'string',
      *               'format' => 'date-time',
      *             ),
      *             'updated' =>
      *             array (
-     *               'type' => 'datetime',
+     *               'type' => 'string',
      *               'format' => 'date-time',
      *             ),
      *           ),
@@ -318,12 +318,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *             array (
      *               'id' =>
      *               array (
-     *                 'type' => 'int',
+     *                'type' => 'integer',
      *                 'format' => NULL,
      *               ),
      *               'name' =>
      *               array (
-     *                 'type' => 'text',
+     *                 'type' => 'string',
      *                 'format' => NULL,
      *               ),
      *               'is_archived' =>
@@ -333,12 +333,12 @@ class CustomDataSchemaApi extends \Core\ApiController
      *               ),
      *               'created' =>
      *               array (
-     *                 'type' => 'datetime',
+     *                 'type' => 'string',
      *                 'format' => 'date-time',
      *               ),
      *               'updated' =>
      *               array (
-     *                 'type' => 'datetime',
+     *                 'type' => 'string',
      *                 'format' => 'date-time',
      *               ),
      *             ),
